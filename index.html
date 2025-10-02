@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: rgb(25, 28, 35);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background: rgba(25, 28, 35, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(72, 80, 170, 0.3);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #7494cd;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #4850aa;
+            transform: translateX(-5px);
+        }
+
+        .logo{
+    width: 100px;       /* taille du logo adaptée à ton design */
+  height: auto;
+  display: block;
+  margin: 0;  }
+
+        /* Hero Section */
+        .project-hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .project-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #4850aa, #7494cd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .project-hero .subtitle {
+            font-size: 1.2rem;
+            color: rgba(226, 232, 240, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(72, 80, 170, 0.3);
+            margin: 2rem 0;
+        }
+
+        /* Main Content */
+        .main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr; /* ← une seule colonne */
+    gap: 0; /* ← optionnel : réduit l’espace entre les éléments */
+    margin-bottom: 4rem;
+}
+
+        .content-section {
+            background: rgba(71, 85, 105, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(72, 80, 170, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #7494cd;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #4850aa;
+            margin: 2rem 0 1rem 0;
+            font-weight: 600;
+        }
+
+        .text-content {
+            color: rgba(226, 232, 240, 0.9);
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .tech-item {
+            background: linear-gradient(135deg, rgba(72, 80, 170, 0.3), rgba(116, 148, 205, 0.3));
+            color: #e2e8f0;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(72, 80, 170, 0.4);
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            color: rgba(226, 232, 240, 0.9);
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: #4850aa;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .project-info {
+            background: rgba(71, 85, 105, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(72, 80, 170, 0.2);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(72, 80, 170, 0.2);
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #7494cd;
+        }
+
+        .info-value {
+            color: rgba(226, 232, 240, 0.9);
+        }
+
+        .project-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4850aa, #7494cd);
+            color: white;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(72, 80, 170, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #e2e8f0;
+            border: 2px solid rgba(226, 232, 240, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(226, 232, 240, 0.1);
+            border-color: rgba(226, 232, 240, 0.6);
+        }
+
+        .gallery {
+            margin: 2rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid rgba(72, 80, 170, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: rgba(72, 80, 170, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .project-hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+                <img src="assets/logo - Copie.png" alt="Fatimazahra logo"  class="logo"/>
+
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="project-hero">
+        <h1>To-Do List</h1>
+        <p class="subtitle">To-Do List</p>
+        <img src="assets/To-Do-list - Copie.png" alt="To-Do List" class="hero-image">
+    </section>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="content-section">
+        <h2 class="section-title">Interactive To-Do List Project</h2>
+        <p class="text-content">
+            This project is a simple and interactive To-Do List application built using HTML, CSS, and JavaScript. It allows users to add, delete, and mark tasks as completed in real time. The goal was to create a clean and responsive interface that helps users stay organized and manage their daily tasks efficiently.
+        </p>
+
+        <h3 class="section-subtitle">Project Highlights</h3>
+        <ul class="features-list">
+            <li>Add new tasks dynamically with input validation</li>
+            <li>Mark tasks as completed with visual feedback</li>
+            <li>Delete tasks instantly with smooth transitions</li>
+            <li>Minimalist design with custom styling in CSS</li>
+            <li>Built entirely with vanilla JavaScript (no frameworks)</li>
+        </ul>
+
+        <h3 class="section-subtitle">Technologies Used</h3>
+        <div class="tech-stack">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">JavaScript</span>
+        </div>
+
+        <h3 class="section-subtitle">Development Experience</h3>
+        <p class="text-content">
+            This project helped me strengthen my understanding of  UI design. It was a great opportunity to practice writing clean JavaScript code and styling components with CSS. I also learned how to structure a small project and make it feel intuitive for users.
+        </p>
+
+        <h3 class="section-subtitle">What I Learned</h3>
+        <ul class="features-list">
+            <li><strong>JavaScript Logic:</strong> Handling user input and task state</li>
+            <li><strong>CSS Styling:</strong> Creating a clean and responsive layout</li>
+            <li><strong>Project Structure:</strong> Organizing code for clarity and scalability</li>
+            <li><strong>User Experience:</strong> Designing intuitive interactions</li>
+            <li><strong>Debugging:</strong> Solving layout and logic issues through testing</li>
+        </ul>
+    </div>
+</div>
+
+<h3 class="section-subtitle">Project Gallery</h3>
+<div class="gallery">
+    <div class="gallery-grid">
+
+        <div class="gallery-block">
+            <h4 class="gallery-title">HTML code</h4>
+            <img src="assets/html code.png" alt="html.code" class="gallery-item">
+        </div>
+
+        <div class="gallery-block">
+            <h4 class="gallery-title">CSS.code</h4>
+            <img src="assets/css code.png" alt="css code" class="gallery-item">
+        </div>
+
+        <div class="gallery-block">
+            <h4 class="gallery-title">Js code</h4>
+            <img src="assets/js code.png" alt="Js code" class="gallery-item">
+        </div>
+
+        <div class="gallery-block">
+            <h4 class="gallery-title">To Do liste</h4>
+            <img src="assets/To-Do-list - Copie.png" alt="To Do liste" class="gallery-item">
+        </div>
+
+    </div>
+</div>        
+
+
+            
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="project-info">
+                <h3 class="section-title"> Project Information</h3>
+                <div class="info-item">
+                    <span class="info-label">Project duration :</span>
+                    <span class="info-value">1 Day</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Type :</span>
+                    <span class="info-value">Project Personal</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Team :</span>
+                    <span class="info-value">1 person</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Statut :</span>
+                    <span class="info-value">Completed</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Year :</span>
+                    <span class="info-value">2025</span>
+                </div>
+            </div>
+
+            <div class="project-info">
+    <h3 class="section-title">Project Links and Video</h3>
+    <div class="project-links">
+        <!-- Live Demo Button -->
+       
+<!-- Live Website Link -->
+<a href=" https://fatimazahrarabouli-byte.github.io/To-Do-List/" class="project-link btn-primary" target="_blank">
+    🌐 Visit To-Do-List
+</a>
+<a href="https://github.com/fatimazahrarabouli-byte/To-Do-List" class="project-link btn-primary" target="_blank">
+    💻  Github Account for the code 
+</a>
+   
+   <!-- Project Video Demos -->
+<h3 class="section-subtitle">🎬 Project Video Demos</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+
+    <div class="video-demo">
+        <h4 class="section-subtitle">To-Do-List Demo</h4>
+        <video controls width="600" height="200" style="border-radius: 16px;">
+            <source src="assets/video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+</div>
+
+<!-- Contact Information Section -->
+<div class="project-info">
+    <h3 class="section-title">Project Experience: Interactive To-Do List</h3>
+    <ul class="features-list">
+        <li>Created a dynamic To-Do List using HTML, CSS, and JavaScript</li>
+        <li>Implemented task creation, deletion, and completion features</li>
+        <li>Designed a clean and responsive user interface</li>
+        <li>Practiced DOM manipulation and event handling in JavaScript</li>
+        <li>Improved my understanding of layout and styling with CSS</li>
+        <li>Learned how to structure small projects for clarity and usability</li>
+        <li>Gained confidence in building interactive web applications</li>
+        <li>Excited to keep learning and building more creative tools</li>
+    </ul>
+</div>
+
+<!-- Footer -->
+<footer style="background: rgba(71, 85, 105, 0.2); padding: 2rem; text-align: center; border-top: 1px solid rgba(72, 80, 170, 0.3);">
+    <p style="color: rgba(226, 232, 240, 0.8);">
+        © 2025 Fatima Zahra Rabouli 
+    </p>
+    <p style="color: rgba(226, 232, 240, 0.6); margin-top: 0.5rem;">
+        
+    </p>
+</footer>
