@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assistive Technology for Inclusion of Deaf and Mute People</title>
+    <title>To-Do List</title>
     <style>
         @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
 
@@ -19,11 +19,6 @@
             background-color: rgb(25, 28, 35);
             color: #e2e8f0;
             line-height: 1.6;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
         }
 
         /* Header */
@@ -60,12 +55,11 @@
             transform: translateX(-5px);
         }
 
-        .logo {
-            width: 100px;
-            height: auto;
-            display: block;
-            margin: 0;
-        }
+        .logo{
+    width: 100px;       /* taille du logo adaptée à ton design */
+  height: auto;
+  display: block;
+  margin: 0;  }
 
         /* Hero Section */
         .project-hero {
@@ -98,24 +92,18 @@
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(72, 80, 170, 0.3);
             margin: 2rem 0;
-            cursor: zoom-in;
-            transition: transform 0.3s ease;
-        }
-
-        .hero-image:hover {
-            transform: scale(1.02);
         }
 
         /* Main Content */
         .main-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0;
-            margin-bottom: 4rem;
-        }
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr; /* ← une seule colonne */
+    gap: 0; /* ← optionnel : réduit l’espace entre les éléments */
+    margin-bottom: 4rem;
+}
 
         .content-section {
             background: rgba(71, 85, 105, 0.2);
@@ -129,9 +117,6 @@
             display: flex;
             flex-direction: column;
             gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto 4rem auto;
-            padding: 0 2rem;
         }
 
         .section-title {
@@ -213,7 +198,6 @@
 
         .info-value {
             color: rgba(226, 232, 240, 0.9);
-            text-align: right;
         }
 
         .project-links {
@@ -263,136 +247,23 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
             margin-top: 1rem;
-        }
-
-        .gallery-block {
-            background: rgba(15, 20, 30, 0.4);
-            border: 1px solid rgba(72, 80, 170, 0.3);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .gallery-block:hover {
-            transform: translateY(-6px);
-            border-color: rgba(72, 80, 170, 0.6);
-        }
-
-        .gallery-title {
-            color: #7494cd;
-            font-size: 1rem;
-            font-weight: 600;
-            padding: 0.9rem 1rem 0.4rem 1rem;
         }
 
         .gallery-item {
             width: 100%;
-            height: 220px;
+            height: 200px;
             object-fit: cover;
-            display: block;
-        }
-
-        .scenario-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .scenario-card {
-            background: rgba(15, 20, 30, 0.4);
-            border: 1px solid rgba(72, 80, 170, 0.3);
             border-radius: 15px;
-            overflow: hidden;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            border: 2px solid rgba(72, 80, 170, 0.3);
+            transition: transform 0.3s ease;
         }
 
-        .scenario-card:hover {
-            transform: translateY(-6px);
+        .gallery-item:hover {
+            transform: scale(1.05);
             border-color: rgba(72, 80, 170, 0.6);
-        }
-
-        .scenario-card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            display: block;
-            border-bottom: 1px solid rgba(72, 80, 170, 0.3);
-        }
-
-        .scenario-caption {
-            padding: 0.9rem 1rem;
-            font-size: 0.9rem;
-            color: rgba(226, 232, 240, 0.85);
-            text-align: center;
-        }
-
-        /* Clickable images (lightbox trigger) */
-        .zoomable {
-            cursor: zoom-in;
-            transition: transform 0.3s ease, filter 0.3s ease;
-        }
-
-        .zoomable:hover {
-            transform: scale(1.03);
-            filter: brightness(1.05);
-        }
-
-        /* Lightbox overlay */
-        .lightbox-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 12, 18, 0.92);
-            backdrop-filter: blur(6px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            animation: fadeInLightbox 0.25s ease;
-        }
-
-        .lightbox-overlay.active {
-            display: flex;
-        }
-
-        @keyframes fadeInLightbox {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .lightbox-content {
-            max-width: 90vw;
-            max-height: 85vh;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 1.5rem;
-            right: 2rem;
-            font-size: 2.2rem;
-            color: #e2e8f0;
-            background: rgba(71, 85, 105, 0.5);
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            border: 1px solid rgba(226, 232, 240, 0.3);
-            transition: background-color 0.3s ease, transform 0.3s ease;
-            line-height: 1;
-        }
-
-        .lightbox-close:hover {
-            background-color: rgba(72, 80, 170, 0.7);
-            transform: rotate(90deg);
         }
 
         @media (max-width: 768px) {
@@ -408,19 +279,6 @@
             .nav-container {
                 padding: 1rem;
             }
-
-            .gallery-item,
-            .scenario-card img {
-                height: 180px;
-            }
-
-            .lightbox-close {
-                top: 1rem;
-                right: 1rem;
-                width: 40px;
-                height: 40px;
-                font-size: 1.8rem;
-            }
         }
     </style>
 </head>
@@ -428,190 +286,161 @@
     <!-- Header -->
     <header class="header">
         <div class="nav-container">
-            <a href="index.html" class="back-btn">← Back to Portfolio</a>
-            <img src="assets/logo - Copie.png" alt="Fatimazahra logo" class="logo" />
+                <img src="assets/logo - Copie.png" alt="Fatimazahra logo"  class="logo"/>
+
         </div>
     </header>
 
     <!-- Hero Section -->
     <section class="project-hero">
-        <h1>Assistive Technology for Inclusion</h1>
-        <p class="subtitle">IoT-based communication system for deaf and mute individuals</p>
-        <img src="assets/image.png" alt="Assistive Technology system overview" class="hero-image zoomable">
+        <h1>To-Do List</h1>
+        <p class="subtitle">To-Do List</p>
+        <img src="assets/To-Do-list - Copie.png" alt="To-Do List" class="hero-image">
     </section>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <div class="content-section">
-            <h2 class="section-title">Assistive Technology for Inclusion of Deaf and Mute People</h2>
-            <p class="text-content">
-                This project is an inclusive communication system built around IoT devices, real-time notifications, and voice/text conversion. It aims to help deaf and mute individuals stay aware of what's happening around them at home — someone knocking at the door, an emergency situation, or the need to call an ambulance — and to communicate more easily with people around them, using visual, textual, and connected alerts instead of relying on sound alone.
-            </p>
-
-            <h3 class="section-subtitle">Project Highlights</h3>
-            <ul class="features-list">
-                <li>Sound/knock detection at the door with instant visual and mobile notification</li>
-                <li>Emergency button with buzzer, blinking LED, and remote alert via MQTT</li>
-                <li>Dedicated "Ambulance" call scenario with clear on-screen and tablet feedback</li>
-                <li>Telegram bot for real-time remote alerts and monitoring</li>
-                <li>Voice assistant converting speech to text and text back to voice for two-way communication</li>
-                <li>Cloud dashboard (ThingSpeak) to visualize and log every alert event</li>
-            </ul>
-
-            <h3 class="section-subtitle">Technologies Used</h3>
-            <div class="tech-stack">
-                <span class="tech-item">ESP32</span>
-                <span class="tech-item">Arduino</span>
-                <span class="tech-item">IoT</span>
-                <span class="tech-item">MQTT</span>
-                <span class="tech-item">Telegram Bot API</span>
-                <span class="tech-item">Speech-to-Text</span>
-                <span class="tech-item">ThingSpeak</span>
-                <span class="tech-item">LCD Display</span>
-            </div>
-
-            <h3 class="section-subtitle">How It Works — Scenarios</h3>
-            <p class="text-content">
-                The system reacts to three real-life situations, each combining a physical signal on the device (LED, LCD screen, buzzer) with a remote notification sent via MQTT.
-            </p>
-            <div class="scenario-grid">
-                <div class="scenario-card">
-                    <img src="assets/scenario1-frappe-porte.png" alt="Scenario 1 - Knock at the door" class="zoomable">
-                    <p class="scenario-caption"><strong>Scenario 1 — Knock at the door:</strong> noise detected → blue LED + LCD message → instant phone notification via MQTT</p>
-                </div>
-                <div class="scenario-card">
-                    <img src="assets/scenario2-urgence.png" alt="Scenario 2 - Emergency situation" class="zoomable">
-                    <p class="scenario-caption"><strong>Scenario 2 — Emergency:</strong> button pressed → buzzer + blinking LED; long press → alert sent remotely via MQTT</p>
-                </div>
-                <div class="scenario-card">
-                    <img src="assets/scenario3-ambulance.png" alt="Scenario 3 - Ambulance call" class="zoomable">
-                    <p class="scenario-caption"><strong>Scenario 3 — Ambulance:</strong> dedicated button triggers an "Ambulance" alert on the LCD and on a connected tablet</p>
-                </div>
-            </div>
-
-            <h3 class="section-subtitle">Remote Interaction — Telegram Bot</h3>
-            <p class="text-content">
-                A Telegram bot keeps a caregiver or family member informed in real time, replacing the original idea of a physical vibration motor with instant push notifications.
-            </p>
-            <div class="scenario-grid">
-                <div class="scenario-card">
-                    <img src="assets/telegram-bot.png" alt="Telegram bot receiving real-time alerts" class="zoomable">
-                    <p class="scenario-caption">Real-time alerts (door, emergency) received and logged directly in Telegram</p>
-                </div>
-                <div class="scenario-card">
-                    <img src="assets/assistant-vocal.png" alt="Voice assistant converting speech to text and back" class="zoomable">
-                    <p class="scenario-caption">Voice assistant: speech-to-text and text-to-speech for two-way conversations</p>
-                </div>
-            </div>
-
-            <h3 class="section-subtitle">Cloud Monitoring — ThingSpeak</h3>
-            <p class="text-content">
-                Every event captured by the system is sent to a ThingSpeak IoT channel, allowing alerts to be visualized, tracked over time, and exported for analysis.
-            </p>
-            <div class="scenario-grid">
-                <div class="scenario-card">
-                    <img src="assets/thingspeak-platform.png" alt="ThingSpeak IoT channel dashboard" class="zoomable">
-                    <p class="scenario-caption">ThingSpeak channel "Aide Personne Sourde" logging every alert in real time</p>
-                </div>
-            </div>
-
-            <h3 class="section-subtitle">Development Experience</h3>
-            <p class="text-content">
-                This project combined embedded programming, IoT connectivity, and accessible UX design. It was an opportunity to work with ESP32 and Arduino boards, integrate a messaging protocol (MQTT), connect a Telegram bot for remote notifications, and design a voice-to-text/text-to-voice assistant to bridge communication between deaf/mute users and the people around them.
-            </p>
-
-            <h3 class="section-subtitle">What I Learned</h3>
-            <ul class="features-list">
-                <li><strong>Embedded Systems:</strong> Wiring and programming ESP32/Arduino with sensors, LCD, buzzer, and LEDs</li>
-                <li><strong>IoT Connectivity:</strong> Publishing and routing real-time events with MQTT</li>
-                <li><strong>Remote Notifications:</strong> Building a Telegram bot integration for instant alerts</li>
-                <li><strong>Speech Processing:</strong> Converting speech to text and text back to speech for accessible communication</li>
-                <li><strong>Cloud Dashboards:</strong> Visualizing and logging IoT data with ThingSpeak</li>
-                <li><strong>Inclusive Design:</strong> Designing feedback (visual, textual, remote) for users who can't rely on sound</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="project-info">
-            <h3 class="section-title">Project Information</h3>
-            <div class="info-item">
-                <span class="info-label">Project duration:</span>
-                <span class="info-value">2 weeks</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Type:</span>
-                <span class="info-value"> Academic Project</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Team:</span>
-                <span class="info-value">2 person</span>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Status:</span>
-                <span class="info-value">Completed</span>
-            </div>
-        </div>
-
-        <div class="project-info">
-            <h3 class="section-title">Project Links</h3>
-            <div class="project-links">
-                <a href="#" class="project-link btn-secondary">💻 GitHub — Coming soon</a>
-                <a href="assets/Media1.mp4" class="project-link btn-primary" target="_blank">
-                    🎬 Watch Demo Video
-                </a>
-                <a href="assets/Media2.mp4" class="project-link btn-primary" target="_blank">
-                    🎬 Watch Project Video
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer style="background: rgba(71, 85, 105, 0.2); padding: 2rem; text-align: center; border-top: 1px solid rgba(72, 80, 170, 0.3);">
-        <p style="color: rgba(226, 232, 240, 0.8);">
-            © 2026 Fatima Zahra Rabouli
+<!-- Main Content -->
+<div class="main-content">
+    <div class="content-section">
+        <h2 class="section-title">Interactive To-Do List Project</h2>
+        <p class="text-content">
+            This project is a simple and interactive To-Do List application built using HTML, CSS, and JavaScript. It allows users to add, delete, and mark tasks as completed in real time. The goal was to create a clean and responsive interface that helps users stay organized and manage their daily tasks efficiently.
         </p>
-    </footer>
 
-    <!-- Lightbox overlay -->
-    <div class="lightbox-overlay" id="lightboxOverlay">
-        <div class="lightbox-close" id="lightboxClose">&times;</div>
-        <img src="" alt="Enlarged view" class="lightbox-content" id="lightboxImage">
+        <h3 class="section-subtitle">Project Highlights</h3>
+        <ul class="features-list">
+            <li>Add new tasks dynamically with input validation</li>
+            <li>Mark tasks as completed with visual feedback</li>
+            <li>Delete tasks instantly with smooth transitions</li>
+            <li>Minimalist design with custom styling in CSS</li>
+            <li>Built entirely with vanilla JavaScript (no frameworks)</li>
+        </ul>
+
+        <h3 class="section-subtitle">Technologies Used</h3>
+        <div class="tech-stack">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">JavaScript</span>
+        </div>
+
+        <h3 class="section-subtitle">Development Experience</h3>
+        <p class="text-content">
+            This project helped me strengthen my understanding of  UI design. It was a great opportunity to practice writing clean JavaScript code and styling components with CSS. I also learned how to structure a small project and make it feel intuitive for users.
+        </p>
+
+        <h3 class="section-subtitle">What I Learned</h3>
+        <ul class="features-list">
+            <li><strong>JavaScript Logic:</strong> Handling user input and task state</li>
+            <li><strong>CSS Styling:</strong> Creating a clean and responsive layout</li>
+            <li><strong>Project Structure:</strong> Organizing code for clarity and scalability</li>
+            <li><strong>User Experience:</strong> Designing intuitive interactions</li>
+            <li><strong>Debugging:</strong> Solving layout and logic issues through testing</li>
+        </ul>
+    </div>
+</div>
+
+<h3 class="section-subtitle">Project Gallery</h3>
+<div class="gallery">
+    <div class="gallery-grid">
+
+        <div class="gallery-block">
+            <h4 class="gallery-title">HTML code</h4>
+            <img src="assets/html code.png" alt="html.code" class="gallery-item">
+        </div>
+
+        <div class="gallery-block">
+            <h4 class="gallery-title">CSS.code</h4>
+            <img src="assets/css code.png" alt="css code" class="gallery-item">
+        </div>
+
+        <div class="gallery-block">
+            <h4 class="gallery-title">Js code</h4>
+            <img src="assets/js code.png" alt="Js code" class="gallery-item">
+        </div>
+
+        <div class="gallery-block">
+            <h4 class="gallery-title">To Do liste</h4>
+            <img src="assets/To-Do-list - Copie.png" alt="To Do liste" class="gallery-item">
+        </div>
+
+    </div>
+</div>        
+
+
+            
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="project-info">
+                <h3 class="section-title"> Project Information</h3>
+                <div class="info-item">
+                    <span class="info-label">Project duration :</span>
+                    <span class="info-value">1 Day</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Type :</span>
+                    <span class="info-value">Project Personal</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Team :</span>
+                    <span class="info-value">1 person</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Statut :</span>
+                    <span class="info-value">Completed</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Year :</span>
+                    <span class="info-value">2025</span>
+                </div>
+            </div>
+
+            <div class="project-info">
+    <h3 class="section-title">Project Links and Video</h3>
+    <div class="project-links">
+        <!-- Live Demo Button -->
+       
+<!-- Live Website Link -->
+<a href=" https://fatimazahrarabouli-byte.github.io/To-Do-List/" class="project-link btn-primary" target="_blank">
+    🌐 Visit To-Do-List
+</a>
+<a href="https://github.com/fatimazahrarabouli-byte/To-Do-List" class="project-link btn-primary" target="_blank">
+    💻  Github Account for the code 
+</a>
+   
+   <!-- Project Video Demos -->
+<h3 class="section-subtitle">🎬 Project Video Demos</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+
+    <div class="video-demo">
+        <h4 class="section-subtitle">To-Do-List Demo</h4>
+        <video controls width="600" height="200" style="border-radius: 16px;">
+            <source src="assets/video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
     </div>
 
-    <script>
-        const overlay = document.getElementById('lightboxOverlay');
-        const lightboxImage = document.getElementById('lightboxImage');
-        const closeBtn = document.getElementById('lightboxClose');
+</div>
 
-        document.querySelectorAll('.zoomable').forEach(function (img) {
-            img.addEventListener('click', function () {
-                lightboxImage.src = img.src;
-                lightboxImage.alt = img.alt;
-                overlay.classList.add('active');
-            });
-        });
+<!-- Contact Information Section -->
+<div class="project-info">
+    <h3 class="section-title">Project Experience: Interactive To-Do List</h3>
+    <ul class="features-list">
+        <li>Created a dynamic To-Do List using HTML, CSS, and JavaScript</li>
+        <li>Implemented task creation, deletion, and completion features</li>
+        <li>Designed a clean and responsive user interface</li>
+        <li>Practiced DOM manipulation and event handling in JavaScript</li>
+        <li>Improved my understanding of layout and styling with CSS</li>
+        <li>Learned how to structure small projects for clarity and usability</li>
+        <li>Gained confidence in building interactive web applications</li>
+        <li>Excited to keep learning and building more creative tools</li>
+    </ul>
+</div>
 
-        function closeLightbox() {
-            overlay.classList.remove('active');
-            lightboxImage.src = '';
-        }
-
-        closeBtn.addEventListener('click', closeLightbox);
-
-        overlay.addEventListener('click', function (e) {
-            if (e.target === overlay) {
-                closeLightbox();
-            }
-        });
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
-        });
-    </script>
-</body>
-</html>
+<!-- Footer -->
+<footer style="background: rgba(71, 85, 105, 0.2); padding: 2rem; text-align: center; border-top: 1px solid rgba(72, 80, 170, 0.3);">
+    <p style="color: rgba(226, 232, 240, 0.8);">
+        © 2025 Fatima Zahra Rabouli 
+    </p>
+    <p style="color: rgba(226, 232, 240, 0.6); margin-top: 0.5rem;">
+        
+    </p>
+</footer>
